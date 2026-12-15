@@ -13,8 +13,40 @@
   var prevBtn = dialog.querySelector(".art-viewer-prev");
   var nextBtn = dialog.querySelector(".art-viewer-next");
 
-  // Page order (column by column) so the arrows match keyboard focus and the phone layout.
-  var links = Array.prototype.slice.call(document.querySelectorAll(".art-link"));
+  var allLinks = Array.prototype.slice.call(document.querySelectorAll(".art-link"));
+  var links = allLinks;
+
+  // Reading order of the thumbnails as laid out now, so the arrows follow what's on screen at any width.
+  // Thumbnails whose tops are within a quarter of a thumbnail's height count as one row, read left to right.
+  function onScreenOrder() {
+    var positions = allLinks
+      .map(function (link) {
+        var rect = link.getBoundingClientRect();
+        return { link: link, top: rect.top, left: rect.left, height: rect.height };
+      })
+      .sort(function (a, b) {
+        return a.top - b.top;
+      });
+    var rows = [];
+    positions.forEach(function (p) {
+      var row = rows[rows.length - 1];
+      if (row && p.top - row[0].top < row[0].height / 4) {
+        row.push(p);
+      } else {
+        rows.push([p]);
+      }
+    });
+    return rows.reduce(function (ordered, row) {
+      row.sort(function (a, b) {
+        return a.left - b.left;
+      });
+      return ordered.concat(
+        row.map(function (p) {
+          return p.link;
+        })
+      );
+    }, []);
+  }
 
   var currentIndex = -1;
   var lastTrigger = null;
@@ -66,11 +98,12 @@
     if (dialog.open) positionCloseButton();
   });
 
-  links.forEach(function (link, index) {
+  allLinks.forEach(function (link) {
     link.addEventListener("click", function (event) {
       event.preventDefault();
       lastTrigger = link;
-      openViewer(index);
+      links = onScreenOrder();
+      openViewer(links.indexOf(link));
     });
   });
 

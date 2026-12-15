@@ -10,8 +10,9 @@ into columns 1/2/3 left to right, and each piece after that goes into
 whichever column is currently shortest. Don't hardcode column assignments
 anywhere — just edit the catalogue order.
 
-On phones, keyboard focus and the lightbox arrows, pieces follow the columns:
-everything in column 1, then column 2, then column 3.
+On phones and for keyboard focus, pieces follow the columns: everything in
+column 1, then column 2, then column 3. The lightbox arrows follow the
+thumbnails' on-screen reading order instead: row by row, left to right.
 
 To add a piece:
 
