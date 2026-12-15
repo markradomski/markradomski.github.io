@@ -357,6 +357,9 @@ a.link-plus.navbar-logo:before {
   width: fit-content;
   max-width: 100%;
   margin: 0 auto;
+  /* Fast clicks on the arrows count as double-clicks, which would otherwise select the image */
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .art-viewer-stage img {
