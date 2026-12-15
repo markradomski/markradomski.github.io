@@ -13,7 +13,7 @@
   var prevBtn = dialog.querySelector(".art-viewer-prev");
   var nextBtn = dialog.querySelector(".art-viewer-next");
 
-  // Sorted by data-index since art-layout.js reparents these into columns.
+  // Sorted by data-index since the DOM is grouped by column, not catalogue order.
   var links = Array.prototype.slice
     .call(document.querySelectorAll(".art-link"))
     .sort(function (a, b) {

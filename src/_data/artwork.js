@@ -3,6 +3,26 @@ const Image = require("@11ty/eleventy-img");
 
 // Gallery thumbnails are served from srcset; the widest output doubles as the lightbox image.
 const WIDTHS = [600, 1200, 2000];
+const COLUMN_COUNT = 3;
+
+// Assigns desktop columns at build time so the page paints in its final layout: first row left to right, then shortest column, with an incomplete last row placed from the left.
+function assignColumns(items) {
+  const heights = new Array(COLUMN_COUNT).fill(0);
+  const tailCount = items.length > COLUMN_COUNT ? items.length % COLUMN_COUNT : 0;
+  const mainCount = items.length - tailCount;
+  return items.map(function (item, index) {
+    let column;
+    if (index < COLUMN_COUNT) {
+      column = index;
+    } else if (index < mainCount) {
+      column = heights.indexOf(Math.min.apply(null, heights));
+    } else {
+      column = index - mainCount;
+    }
+    heights[column] += item.height / item.width;
+    return column;
+  });
+}
 
 // Order here drives gallery column placement (see art.njk); dimensions are physical cm, not the pixel width/height below.
 const catalogue = [
@@ -128,6 +148,7 @@ const catalogue = [
 ];
 
 module.exports = async function () {
+  const columns = assignColumns(catalogue);
   return Promise.all(
     catalogue.map(async function (item, index) {
       const metadata = await Image(path.join(__dirname, "../..", item.src), {
@@ -140,6 +161,7 @@ module.exports = async function () {
       const largest = sizes[sizes.length - 1];
       return Object.assign({}, item, {
         index: index,
+        column: columns[index],
         alt: item.title + " artwork",
         metaLine: [item.medium, item.dimensions].filter(Boolean).join(", "),
         thumbSrc: sizes[0].url,
