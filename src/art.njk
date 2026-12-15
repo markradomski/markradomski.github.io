@@ -30,13 +30,15 @@ favicon: true
             >
               <a
                 class="art-link"
-                href="{{ item.src }}"
+                href="{{ item.fullSrc }}"
                 data-index="{{ item.index }}"
                 data-title="{{ item.title }}"
                 data-meta="{{ item.metaLine }}"
               >
                 <img
-                  src="{{ item.src }}"
+                  src="{{ item.thumbSrc }}"
+                  srcset="{{ item.srcset }}"
+                  sizes="(min-width: 768px) 33vw, 100vw"
                   alt="{{ item.alt }}"
                   width="{{ item.width }}"
                   height="{{ item.height }}"
@@ -128,6 +130,6 @@ favicon: true
       </figcaption>
     </dialog>
 
-    <script src="js/art-layout.js"></script>
-    <script src="js/art-gallery.js"></script>
+    <script src="/js/art-layout.js"></script>
+    <script src="/js/art-gallery.js"></script>
   

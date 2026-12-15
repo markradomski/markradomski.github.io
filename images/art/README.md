@@ -23,5 +23,7 @@ To add a piece:
 
 The gallery preserves each image's natural aspect ratio — no cropping — so
 images can be any orientation or size. Clicking a piece opens it larger in
-a built-in viewer with previous/next navigation (`images/art/` files load
-lazily, so uploading full-resolution images is fine).
+a built-in viewer with previous/next navigation. The build resizes every
+piece to 600/1200/2000px WebP (`@11ty/eleventy-img`, see `artwork.js`), so
+uploading full-resolution originals is fine: visitors only download the
+resized copies.
