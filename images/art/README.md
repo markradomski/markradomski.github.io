@@ -10,6 +10,9 @@ into columns 1/2/3 left to right, and each piece after that goes into
 whichever column is currently shortest. Don't hardcode column assignments
 anywhere — just edit the catalogue order.
 
+On phones, keyboard focus and the lightbox arrows, pieces follow the columns:
+everything in column 1, then column 2, then column 3.
+
 To add a piece:
 
 1. Drop the image file here, e.g. `images/art/untitled-study-01.jpg`.

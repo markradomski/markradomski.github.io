@@ -267,7 +267,7 @@ a.link-plus.navbar-logo:before {
   gap: var(--art-gap);
 }
 
-/* Columns are assigned at build time; on mobile they dissolve and each item's inline order restores catalogue order. */
+/* Columns are assigned at build time; on mobile they dissolve and items stack column by column, matching focus order. */
 .art-column {
   display: contents;
 }

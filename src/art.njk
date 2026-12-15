@@ -22,11 +22,10 @@ favicon: true
             {% for column in range(0, 3) %}
             <div class="art-column">
               {% for item in artwork %}{% if item.column == column %}
-              <figure class="art-item" style="order: {{ item.index }}">
+              <figure class="art-item">
                 <a
                   class="art-link"
                   href="{{ item.fullSrc }}"
-                  data-index="{{ item.index }}"
                   data-title="{{ item.title }}"
                   data-meta="{{ item.metaLine }}"
                 >

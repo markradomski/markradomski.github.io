@@ -13,12 +13,8 @@
   var prevBtn = dialog.querySelector(".art-viewer-prev");
   var nextBtn = dialog.querySelector(".art-viewer-next");
 
-  // Sorted by data-index since the DOM is grouped by column, not catalogue order.
-  var links = Array.prototype.slice
-    .call(document.querySelectorAll(".art-link"))
-    .sort(function (a, b) {
-      return Number(a.dataset.index) - Number(b.dataset.index);
-    });
+  // Page order (column by column) so the arrows match keyboard focus and the phone layout.
+  var links = Array.prototype.slice.call(document.querySelectorAll(".art-link"));
 
   var currentIndex = -1;
   var lastTrigger = null;
