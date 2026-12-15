@@ -267,11 +267,9 @@ a.link-plus.navbar-logo:before {
   gap: var(--art-gap);
 }
 
+/* Columns are assigned at build time; on mobile they dissolve and each item's inline order restores catalogue order. */
 .art-column {
-  display: flex;
-  flex-direction: column;
-  gap: var(--art-gap);
-  min-width: 0;
+  display: contents;
 }
 
 @media (min-width: 768px) {
@@ -280,7 +278,11 @@ a.link-plus.navbar-logo:before {
   }
 
   .art-column {
+    display: flex;
     flex: 1 1 0;
+    flex-direction: column;
+    gap: var(--art-gap);
+    min-width: 0;
   }
 }
 

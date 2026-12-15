@@ -23,34 +23,37 @@ favicon: true
 
         <div class="page-content">
           <div class="art-gallery" id="art-gallery">
-            {% for item in artwork %}
-            <figure
-              class="art-item"
-              data-aspect="{{ item.width }}/{{ item.height }}"
-            >
-              <a
-                class="art-link"
-                href="{{ item.src }}"
-                data-index="{{ item.index }}"
-                data-title="{{ item.title }}"
-                data-meta="{{ item.metaLine }}"
-              >
-                <img
-                  src="{{ item.src }}"
-                  alt="{{ item.alt }}"
-                  width="{{ item.width }}"
-                  height="{{ item.height }}"
-                  style="aspect-ratio: {{ item.width }} / {{ item.height }}"
-                  loading="lazy"
-                />
-              </a>
-              <figcaption>
-                <p class="art-title">{{ item.title }}</p>
-                {% if item.metaLine %}
-                <p class="art-meta">{{ item.metaLine }}</p>
-                {% endif %}
-              </figcaption>
-            </figure>
+            {% for column in range(0, 3) %}
+            <div class="art-column">
+              {% for item in artwork %}{% if item.column == column %}
+              <figure class="art-item" style="order: {{ item.index }}">
+                <a
+                  class="art-link"
+                  href="{{ item.fullSrc }}"
+                  data-index="{{ item.index }}"
+                  data-title="{{ item.title }}"
+                  data-meta="{{ item.metaLine }}"
+                >
+                  <img
+                    src="{{ item.thumbSrc }}"
+                    srcset="{{ item.srcset }}"
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    alt="{{ item.alt }}"
+                    width="{{ item.width }}"
+                    height="{{ item.height }}"
+                    style="aspect-ratio: {{ item.width }} / {{ item.height }}"
+                    loading="lazy"
+                  />
+                </a>
+                <figcaption>
+                  <p class="art-title">{{ item.title }}</p>
+                  {% if item.metaLine %}
+                  <p class="art-meta">{{ item.metaLine }}</p>
+                  {% endif %}
+                </figcaption>
+              </figure>
+              {% endif %}{% endfor %}
+            </div>
             {% endfor %}
           </div>
           {% if artwork.length == 0 %}
@@ -128,6 +131,5 @@ favicon: true
       </figcaption>
     </dialog>
 
-    <script src="js/art-layout.js"></script>
-    <script src="js/art-gallery.js"></script>
+    <script src="/js/art-gallery.js"></script>
   
