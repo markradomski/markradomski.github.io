@@ -1,4 +1,29 @@
+const crypto = require("crypto");
+const fs = require("fs");
+const path = require("path");
+
+const NEW_TAB_NOTE = '<span class="visually-hidden"> (opens in a new tab)</span>';
+
 module.exports = function (eleventyConfig) {
+  // Content hash for cache-busting, so every page picks up a changed file after deploy.
+  eleventyConfig.addFilter("assetHash", function (url) {
+    const file = path.join(__dirname, url);
+    return crypto.createHash("md5").update(fs.readFileSync(file)).digest("hex").slice(0, 10);
+  });
+
+  // Tells screen-reader users about new tabs and adds rel="noopener" to every templated link.
+  eleventyConfig.addTransform("newTabLinks", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html")) return content;
+    return content.replace(
+      /<a\b([^>]*?\starget="_blank"[^>]*)>([\s\S]*?)<\/a\s*>/g,
+      function (match, attrs, inner) {
+        if (inner.includes(NEW_TAB_NOTE)) return match;
+        const rel = /\srel=/.test(attrs) ? "" : ' rel="noopener noreferrer"';
+        return "<a" + attrs + rel + ">" + inner + NEW_TAB_NOTE + "</a>";
+      }
+    );
+  });
+
   // Site-wide static assets
   eleventyConfig.addPassthroughCopy({ css: "css" });
   eleventyConfig.addPassthroughCopy({ images: "images" });
