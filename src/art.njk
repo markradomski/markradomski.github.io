@@ -14,12 +14,8 @@ favicon: true
 
     <main class="container">
       <div class="row flex-column">
-        <div class="page-header">
-       <!--   <h1 class="page-title">Art</h1>
-          <h2 class="page-subtitle">
-            Selected paintings, drawings, sculpture and experimental work.
-          </h2> -->
-        </div>
+        <!-- Heading is kept for screen readers and outlines; the page is designed without a visible title -->
+        <h1 class="visually-hidden">Art</h1>
 
         <div class="page-content">
           <div class="art-gallery" id="art-gallery">
@@ -125,10 +121,10 @@ favicon: true
           </svg>
         </button>
       </div>
-      <figcaption>
+      <div class="art-viewer-caption">
         <p class="art-viewer-title"></p>
         <p class="art-viewer-meta"></p>
-      </figcaption>
+      </div>
     </dialog>
 
     <script src="/js/art-gallery.js"></script>
