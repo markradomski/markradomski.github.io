@@ -25,7 +25,6 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "app/anosmia/media": "app/anosmia/media" });
   eleventyConfig.addPassthroughCopy({ "app/az-drugs/media": "app/az-drugs/media" });
   eleventyConfig.addPassthroughCopy({ "app/bezor-software/images": "app/bezor-software/images" });
-  eleventyConfig.addPassthroughCopy({ "app/data-viz/assets": "app/data-viz/assets" });
   eleventyConfig.addPassthroughCopy({ "app/data-viz/images": "app/data-viz/images" });
   eleventyConfig.addPassthroughCopy({ "app/data-viz/pollywaffle": "app/data-viz/pollywaffle" });
   eleventyConfig.addPassthroughCopy({ "app/farnsworth-711/images": "app/farnsworth-711/images" });
