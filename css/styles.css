@@ -14,6 +14,8 @@
   /* Accent */
   --color-accent: #818cf8;
   --color-accent-light: #e2dfff;
+  /* Darker accent for link text: 4.5:1 or better on both backgrounds */
+  --color-accent-text: #5558e8;
 
   /* Borders & Shadows */
   --color-border: #d9d0bc;
@@ -108,7 +110,7 @@ small.sub-heading {
 }
 
 a.link-plus {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   border-bottom: 2px solid var(--color-accent-light);
   position: relative;
 }
@@ -149,7 +151,7 @@ a.link-plus.navbar-logo:before {
 }
 
 .nav-link:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .nav-item .link {
@@ -198,10 +200,15 @@ a.link-plus.navbar-logo:before {
    ============================================================================ */
 .caption {
   margin: 1rem 0;
-  color: #9e9e9e;
+  color: var(--color-text-secondary);
   font-size: 0.8rem;
   font-weight: 400;
   line-height: 1rem;
+}
+
+/* Bootstrap's muted grey is 4.17:1 on the page background; its rule is !important */
+.text-muted {
+  color: var(--color-text-secondary) !important;
 }
 
 .mobile-screenshot {
@@ -416,7 +423,7 @@ a.link-plus.navbar-logo:before {
 .art-viewer-close:focus-visible,
 .art-viewer-prev:focus-visible,
 .art-viewer-next:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-accent-text);
   outline-offset: 1px;
 }
 
