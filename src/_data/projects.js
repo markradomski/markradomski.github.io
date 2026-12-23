@@ -1,6 +1,13 @@
 // Homepage cards, in display order; set external: true for links that leave the site.
 module.exports = [
   {
+    title: "Reading Eggs",
+    subtitle: "Interactive Learning Platform / 3P Learning",
+    href: "app/reading-eggs/",
+    image: "images/reading-eggs.jpg",
+    alt: "Reading Eggs",
+  },
+  {
     title: "WallSnap",
     subtitle: "Artwork placement for FloorGen / React, Three.js",
     href: "app/wallsnap/",
@@ -13,6 +20,20 @@ module.exports = [
     href: "app/sun-arise/",
     image: "images/sun-arise.jpg",
     alt: "Sun Arise — a building on real terrain with its shadow and a sunlight map across the site",
+  },
+  {
+    title: "Pollywaffle",
+    subtitle: "Data visualisation / React, TypeScript, D3",
+    href: "app/data-viz/",
+    image: "images/pollywaffle.png",
+    alt: "Pollywaffle — Smashed Avocado on Toast Property Price Index",
+  },
+  {
+    title: "Portfolio Analytics",
+    subtitle: "Investment Analytics / React / Python",
+    href: "app/portfolio-analytics/",
+    image: "images/portfolio-analytics.jpg",
+    alt: "Portfolio Analytics",
   },
   {
     title: "Stepwise",
@@ -36,13 +57,6 @@ module.exports = [
     alt: "Professional Interactions — interactive learning prototype",
   },
   {
-    title: "Pollywaffle",
-    subtitle: "Data visualisation / React, TypeScript, D3",
-    href: "app/data-viz/",
-    image: "images/pollywaffle.png",
-    alt: "Pollywaffle — Smashed Avocado on Toast Property Price Index",
-  },
-  {
     title: "Fidouchebaggery",
     subtitle: "Incident recording demo / React, TypeScript",
     href: "app/fidouchebaggery/",
@@ -50,25 +64,11 @@ module.exports = [
     alt: "Fidouchebaggery — workplace incident recording demo",
   },
   {
-    title: "Portfolio Analytics",
-    subtitle: "Investment Analytics / React / Python",
-    href: "app/portfolio-analytics/",
-    image: "images/portfolio-analytics.jpg",
-    alt: "Portfolio Analytics",
-  },
-  {
     title: "Scare Tactics",
     subtitle: "Accountability Coach App / React Native",
     href: "app/scare-tactics/",
     image: "images/scare-tactics.jpg",
     alt: "Scare Tactics",
-  },
-  {
-    title: "Reading Eggs",
-    subtitle: "Interactive Learning Platform / 3P Learning",
-    href: "app/reading-eggs/",
-    image: "images/reading-eggs.jpg",
-    alt: "Reading Eggs",
   },
   {
     title: "Vickers Vimy",
@@ -105,35 +105,5 @@ module.exports = [
     href: "app/dunning-kruger/",
     image: "images/dunning-kruger.jpg",
     alt: "Dunning Kruger Effect",
-  },
-  {
-    title: "There will be blood",
-    subtitle: "Data visualisation / R",
-    href: "app/there-will-be-blood/",
-    image: "images/unemployment-map.jpg",
-    alt: "There will be blood",
-  },
-  {
-    title: "Hi Art online store",
-    subtitle: "React / GraphQL / Apollo",
-    href: "https://hi-art-react-prod.herokuapp.com/",
-    external: true,
-    image: "images/hi-art.jpg",
-    alt: "Hi Art online store",
-  },
-  {
-    title: "Bezor software",
-    subtitle: "Vue / Firebase",
-    href: "app/bezor-software/",
-    image: "images/bezor-software.png",
-    alt: "Bezor software",
-  },
-  {
-    title: "Blockchain",
-    subtitle: "React / Material UI",
-    href: "https://markradomski.github.io/blockchain/",
-    external: true,
-    image: "images/blockchain.png",
-    alt: "blockchain",
   },
 ];
